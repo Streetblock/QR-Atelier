@@ -70,8 +70,8 @@ class QRPlaygroundApp {
 
   #init() {
     this.#bindEvents()
-    this.#parseUrlParams()
-    this.update()
+    const params = new URLSearchParams(window.location.search)
+    this.update({ data: params.get('url') ?? '' })
   }
 
   #bindEvents() {
@@ -138,14 +138,6 @@ class QRPlaygroundApp {
 
     this.ui.btnSVG.addEventListener('click', () => this.#downloadSVG())
     this.ui.btnPNG.addEventListener('click', () => this.#downloadPNG())
-  }
-
-  #parseUrlParams() {
-    const params = new URLSearchParams(window.location.search)
-    const paramUrl = params.get('url')
-    if (!paramUrl) return
-    this.ui.primaryInput.value = paramUrl
-    this.ui.primaryInput.dispatchEvent(new Event('input'))
   }
 
   update(newOptions = {}) {

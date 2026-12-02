@@ -40,7 +40,12 @@ function setup(search = '') {
     },
   })
   vm.runInContext(`${source}\nthis.app = new QRPlaygroundApp()`, context)
-  return { app: context.app, get: (id) => elements.get(id), flush: () => renderPending?.() }
+  return {
+    app: context.app,
+    get: (id) => elements.get(id),
+    flush: () => renderPending?.(),
+    hasPendingRender: () => Boolean(renderPending),
+  }
 }
 
 test('initial example uses the agreed text, follows styling and cannot be exported', async () => {
@@ -82,10 +87,13 @@ test('own content replaces the example and clearing text or Wi-Fi restores it', 
   }
 })
 
-test('URL parameters immediately render the supplied content instead of the example', () => {
-  const { app, get } = setup('?url=https%3A%2F%2Fexample.com%2F')
-  assert.equal(get('primary-input').value, 'https://example.com/')
+test('an encoded URL immediately renders the complete target instead of the example', () => {
+  const target = 'https://example.com/a?x=a+b&y=2#top'
+  const { app, get, hasPendingRender } = setup(`?url=${encodeURIComponent(target)}`)
+  assert.equal(get('primary-input').value, target)
+  assert.equal(app.state.data, target)
   assert.equal(app.hasCode(), true)
+  assert.equal(hasPendingRender(), false)
   assert.doesNotMatch(get('qr-status').textContent, /Beispielvorschau/)
 })
 

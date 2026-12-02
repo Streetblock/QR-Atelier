@@ -23,7 +23,7 @@ Repository: [https://github.com/Streetblock/QR-Atelier](https://github.com/Stree
 * In-depth Styling: Choose between different dot styles, finder shapes, and smooth SVG color gradients.
 * Center Logo Support: Upload your own logo for QR Code. The studio app shows and uses error correction level H while a logo is present.
 * Local Export: Direct download of the result as a vector (`SVG`) or raster image (`PNG` up to 2048x2048px).
-* URL Parameters: Populate the studio directly via URL parameters: `?url=https://your-link.com`.
+* Use `?url=` to open the studio with a target URL. Encode the target with `encodeURIComponent(targetUrl)` before adding it, for example `?url=https%3A%2F%2Fexample.com%2F`.
 
 ## Architecture & Library Scope
 
