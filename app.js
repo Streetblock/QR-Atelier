@@ -62,8 +62,9 @@ class QRPlaygroundApp {
   #init() {
     this.#populateFormatSelect()
     this.#bindEvents()
-    this.#parseUrlParams()
-    this.#syncUi()
+    const data = new URLSearchParams(window.location.search).get('url')
+    if (data) this.update({ data })
+    else this.#syncUi()
   }
 
   #populateFormatSelect() {
@@ -131,13 +132,6 @@ class QRPlaygroundApp {
 
     this.ui.btnSVG.addEventListener('click', () => this.#downloadSVG())
     this.ui.btnPNG.addEventListener('click', () => this.#downloadPNG())
-  }
-
-  #parseUrlParams() {
-    const paramUrl = new URLSearchParams(window.location.search).get('url')
-    if (!paramUrl) return
-    this.ui.primaryInput.value = paramUrl
-    this.ui.primaryInput.dispatchEvent(new Event('input'))
   }
 
   update(newOptions = {}) {

@@ -22,7 +22,7 @@ Repository: [https://github.com/Streetblock/QR-Atelier](https://github.com/Stree
 * Tiefgehendes Styling: Waehle zwischen verschiedenen Dot-Styles, Finder-Formen und weichen SVG-Farbverlaeufen.
 * Center Logo Support: Lade ein eigenes Logo fuer QR Code hoch. Die Studio-App wechselt im Hintergrund automatisch auf das Fehlerkorrektur-Level H.
 * Lokaler Export: Direkter Download des Ergebnisses als Vektor (`SVG`) oder Rastergrafik (`PNG` bis zu 2048x2048px).
-* URL-Parameter: Fuelle das Studio direkt ueber die URL ab: `?url=https://dein-link.de`.
+* URL-Parameter: Öffne das Studio mit `?url=https%3A%2F%2Fexample.org`, um direkt einen QR-Code zu erzeugen. Kodiere die gesamte Ziel-URL mit `encodeURIComponent`, damit auch ihre Parameter und Fragmente erhalten bleiben.
 
 ## Architektur & Library Scope
 
